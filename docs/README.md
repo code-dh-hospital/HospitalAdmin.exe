@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL liên quan] Cập nhật `OTH.Entity` nâng giới hạn kiểm tra độ dài `MACCHN` danh mục nhân lực Thông tư 12 lên 250 ký tự cho phân hệ Quản trị (`HospitalAdmin`).
+- 🐛: Khắc phục lỗi khi người dùng Quản trị vào chức năng Danh mục nhân lực TT12 (`FrmDM02_NhanVien`) bị chặn sửa/lưu, xuất XML và tạo XML từ Excel đối với nhân viên có mã chứng chỉ hành nghề dài hơn 20 ký tự (`MACCHN vượt quá 20 ký tự`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1119
+- 📗: Tài liệu đặc tả & script SQL mở rộng cột `current.dmnhanvien.macc_hanhnghe_cv2348` lên `character varying(250)`: [Mo-ta-loi-1119-nang-gioi-han-macchn-tt12.md](../../Mo-ta-he-thong/XML130/Thong-tu-12-BTC/Mo-ta-loi-1119-nang-gioi-han-macchn-tt12.md).
+- 📕: Người dùng Quản trị mở `HospitalAdmin` -> *Thông tư 12* -> *Danh mục nhân lực KBCB* (`FrmDM02_NhanVien`), thực hiện sửa/lưu, xuất XML và tạo XML từ file Excel với nhân viên có `MACCHN` từ 21 đến 250 ký tự.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1119/debug-image-admin-frmdm02nhanvien-macchn.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1119/debug-image-admin-frmmain-fullflow.jpg)
+
 ## [v.3.26.1201.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612010-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612010-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612010-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành đồng bộ phân hệ Quản trị Hệ thống `HospitalAdmin` tích hợp cấu hình *Giờ chỉ định mặc định (khác ngày hiện tại)* (`timeGioChiDinhMacDinh`, mặc định `07:30`) trên form `XFrmOptionCLS` (Tab *Chỉ định CLS theo lịch (trước ngày)*).
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1069
