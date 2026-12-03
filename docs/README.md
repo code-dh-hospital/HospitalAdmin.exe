@@ -6,6 +6,21 @@
 
 #
 
+## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ giao diện cấu hình PACS (`XFrmOptionPACS` thuộc `OTH.XForms.v.1.0` & `EOptionPACS` thuộc `OTH.Entity`), bổ sung Tab `3. Mapping Nhóm Máy (dmloaicls)` với giá trị mặc định chuẩn Vietrad/PACS (`XQ/XQKTS -> DR`, `CCT -> CT`, `MRI -> MR`, `SA -> US`, `NS1/NS2 -> ED`, `DT/DN/CN/... -> TDCN`), chức năng lọc theo `kho IN ('HA','CN')`, checkbox hiển thị tất cả `dmloaicls`, nút `[Khôi phục mặc định PACS]` và validate JSON `CustomHeaders`.
+- 🐛: Đảm bảo khi Admin lưu `XFrmOptionPACS`, các cấu hình ẩn (`TamPhuc`, `Vnhi`, `Savina`, `Eco`) và bảng `ModalityGroupMap` được bảo toàn nguyên vẹn trong `current.coderun`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1058
+- 📗: Nạp từ `current.dmloaicls` và lưu cấu hình JSON `EOptionPACS` trong `current.coderun` (`code = 'EOptionPACS'`). Tài liệu mô tả: [Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md)
+- 📕: Người dùng Quản trị vào `HospitalAdmin` -> *Tiện ích* -> *Cấu hình kết nối Hệ thống PACS* -> Tab *3. Mapping Nhóm Máy (dmloaicls)* để xem/sửa ánh xạ mã loại CLS sang nhóm máy PACS (`orders[].group`).
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-hospitaladmin-xfrmoptionpacs-cauhinhchung.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-hospitaladmin-xfrmoptionpacs-vietrad-json.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-hospitaladmin-xfrmoptionpacs-mapping-dmloaicls.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/202612031353-141_debug-image-hospitaladmin-xfrmoptionpacs-live-tab3-default.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/202612031353-142_debug-image-hospitaladmin-xfrmoptionpacs-live-edited.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/202612031354-144_debug-image-hospitaladmin-xfrmoptionpacs-live-restored-dr.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-hospitaladmin-frmmain-fullflow-main.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-hospitaladmin-xfrmoptionpacs-fullflow.png)
+
 ## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL liên quan] Cập nhật `OTH.Entity` nâng giới hạn kiểm tra độ dài `MACCHN` danh mục nhân lực Thông tư 12 lên 250 ký tự cho phân hệ Quản trị (`HospitalAdmin`).
 - 🐛: Khắc phục lỗi khi người dùng Quản trị vào chức năng Danh mục nhân lực TT12 (`FrmDM02_NhanVien`) bị chặn sửa/lưu, xuất XML và tạo XML từ Excel đối với nhân viên có mã chứng chỉ hành nghề dài hơn 20 ký tự (`MACCHN vượt quá 20 ký tự`).
