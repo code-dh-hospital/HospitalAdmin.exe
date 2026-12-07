@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ `HospitalAdmin.exe` cùng các bản vá QĐ 3556/4750 (`OTH.Entity`, `OTH.Adapter`, `DH.PublicCLS`): hỗ trợ `XML12.MA_LK`, `V_QD3556_DIEN_BIEN_LS` cho `XML5`, và kiểm tra `xml130.bang1.t_vtyt` tại `XmlSchemaGuard3556`.
+- 🐛: Khắc phục lỗi đổ nhầm `MA_DINH_CHI_THAI = "1"` trong XML7/XML11 cho hồ sơ không phải phá thai, thứ tự ưu tiên `XML4750_GIAY_CHUYEN_TUYEN` và mặc định `XML4750_PP_DIEU_TRI` ngoại trú (`"Nội khoa"`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57096 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới (`XmlSchemaGuard3556` bổ sung kiểm tra `t_vtyt`). Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Admin -> Giám định / Xuất XML 4750-3556 sử dụng đồng bộ DLL mới nhất.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-nutdongxml3556.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-xml01-tbncctlk.jpg)
+
 ## [v.3.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612043-NasDHSolutions.json)</sup></sup></sub>
 - ✨: QĐ 3556/QĐ-BYT (Phát hành đồng bộ `HospitalAdmin.exe`): cập nhật cấu hình áp dụng QĐ 3556/QĐ-BYT (`XFrmOptionBHXH` — kiểm tra cấu trúc CSDL `XmlSchemaGuard3556`, chọn ngày mốc hồ sơ), hiển thị động nút `Xem XML3556` / `Xem XML3176` theo từng dòng hồ sơ trên lưới Xuất XML 4750 (`XFrmBKXuatXML4750`) và bổ sung menu **Danh mục thuật ngữ lâm sàng (QĐ 3556)** (`XFrmDmThuatNguLS` — tìm kiếm, nhập Excel mẫu 33.328+ dòng) trong phân hệ Quản trị.
 - 🐛: Không.
