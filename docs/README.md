@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Build và phát hành đồng bộ `HospitalAdmin.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`).
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalAdmin.exe` đồng bộ phiên bản DLL QĐ 3556 mới nhất (xuất XML 4750/3556, cấu hình QĐ 3556, SKSS/BMTE).
+
 ## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành đồng bộ `HospitalAdmin.exe` cùng các bản vá QĐ 3556/4750 (`OTH.Entity`, `OTH.Adapter`, `DH.PublicCLS`): hỗ trợ `XML12.MA_LK`, `V_QD3556_DIEN_BIEN_LS` cho `XML5`, và kiểm tra `xml130.bang1.t_vtyt` tại `XmlSchemaGuard3556`.
 - 🐛: Khắc phục lỗi đổ nhầm `MA_DINH_CHI_THAI = "1"` trong XML7/XML11 cho hồ sơ không phải phá thai, thứ tự ưu tiên `XML4750_GIAY_CHUYEN_TUYEN` và mặc định `XML4750_PP_DIEU_TRI` ngoại trú (`"Nội khoa"`).
