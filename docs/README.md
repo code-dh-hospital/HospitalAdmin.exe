@@ -6,6 +6,24 @@
 
 #
 
+## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành `HospitalAdmin.exe` đồng bộ bộ thư viện QĐ 3556/4750 (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `OTH.XForms`), hỗ trợ `XFrmBKXuatXML4750` phân biệt `Xem XML4750` vs `Xem XML3176/3556`, xuất `NHOM_MAU` sau `GIOI_TINH`, xuất đủ `XML04` CĐHA, `XML12` ngày 8 ký tự, giữ `NGAY_VAO` chuẩn CheckIn/XML01 và hiển thị hồ sơ Không BHYT (`HS08_NT`).
+- 🐛: Khắc phục các lỗi hiển thị/xuất XML4750 & XML3556 trên `HospitalAdmin -> Xuất XML 4750` (`#57590`, `#57616`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57590 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới tại module EXE. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalAdmin.exe -> Xuất XML 4750 (XFrmBKXuatXML4750)`: kiểm thử đạt 11 ảnh minh chứng thực tế (`HS08_NT`, `HS01`, `HS06A`).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs08nt-tatca-ds.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs08nt-khongbhyt-ds.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs08nt-khongbhyt-xml01.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs01-ds.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs01-xem4750-xml12rong.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs01-xem3556-xml12.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs01-xem3556-xml01-nhommau8.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs01-xem3556-xml04-2dong.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs06a-ds.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs06a-checkin-ngayvao.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitaladmin-xfrmbkxuatxml4750-hs06a-xml01-ngayvao.jpg)
+
 ## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Build và phát hành đồng bộ `HospitalAdmin.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`).
 - 🐛: Không.
