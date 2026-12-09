@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1209.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [OTH.Adapter] Chuẩn hóa kết xuất `MA_NGHE_NGHIEP` và `MA_DAN_TOC` theo Quyết định 3412/QĐ-BYT cho hồ sơ liên thông SKSS/BMTE Bộ Y tế.
+- 🐛: [OTH.Adapter] Khắc phục lỗi Cổng SKSS/BMTE trả về `["MA_NGHE_NGHIEP không hợp lệ"]` do lấy mã nội bộ `manghe`/`madt`. Chuyển sang ánh xạ `current.dmnghe.ma4750` (trẻ em `< 6` tuổi để trống `""`, fallback `"00000"`) và `current.dmdantoc.ma4750` (trống hoặc `"56"` fallback sang `"99"`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/967#issuecomment-57750 (hdhiswork/YEUCAU#967)
+- 📗: Truy vấn `LEFT JOIN current.dmnghe` và `LEFT JOIN current.dmdantoc` lấy cột `ma4750`.
+- 📕: Quản trị viên tại màn hình `Quản lý gửi hồ sơ SKSS/BMTE` bấm `[Xem XML (F3)]` hoặc `[Gửi cổng SKSS BYT (F9)]` sẽ gửi đúng mã nghề nghiệp/dân tộc chuẩn 4750.
+![Xem XML chuẩn ma4750 trên HospitalAdmin](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-967/debug-image-hosadmin-xfrmquanlyhososkss-xml-ma4750-thucte.jpg)
+
 ## [v.3.26.1209.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612092-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612092-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612092-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: [HosReg.Plus] Đồng bộ `HosReg.Plus.dll` (`v.1.26.1209.1`) cho chức năng **Hiệu chỉnh thông tin bệnh nhân ngoại trú** (`FrmHieuChinhBN` gọi từ `HosAdmin.Classes.ShowForm` trên `HospitalAdmin.exe`): sửa lỗi ghi nhận sai `tuyenxml = 1` và `muc_huong_188 = 50` khi bệnh nhân BHYT có giấy chuyển tuyến hợp lệ theo Nghị định 188/2025/NĐ-CP; đồng bộ 2 chiều UI `grpTuyen`/`optCungTuyen` khi thêm hoặc xóa giấy chuyển tuyến và bổ sung cập nhật `muc_huong_188` cho BANT/OPC.
 - ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1129
