@@ -6,6 +6,17 @@
 
 #
 
+## [v.3.26.1211.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612110-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612110-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612110-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật liên thông Dược Quốc Gia v1.1 (vượt chặn F5 WAF bằng Adaptive Split `50 -> 25 -> 5 -> 1`, nút `[Đã có tồn đầu (Bỏ qua)]`, UX Tab 3 & xem JSON Request on-demand Tab 4).
+- 🐛: Khắc phục lỗi tải DM Thuốc QG trang 13/1091 (`<`), nuốt `message` tồn đầu, chặn `kiemkho` rác `tontt = 0`, tinh gọn JSON TOAST và tối ưu truy vấn PostgreSQL.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/175
+- 📗: Không thay đổi DDL (0 DDL runtime); `current.uuid_state.json` giảm -92.2% dung lượng TOAST trên dòng mẫu.
+- 📕: Thực hiện theo mô tả [Liên thông Dược Quốc Gia v1.1](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHOADUOC-NHATHUOC/Mo-ta-yeucau-956-lien-thong-duoc-quoc-gia-v2.md)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-175/202612110242-006_debug-image-hospitaladmin-xfrmdqgv2manager-tab3-vuot-trang13-waf.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-175/202612110243-007_debug-image-hospitaladmin-xfrmdqgv2manager-tab2-tondau-kiemkho.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-175/202612110243-008_debug-image-hospitaladmin-xfrmdqgv2manager-tab4-log-gon-toast.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-175/202612110244-009_debug-image-hospitalmedicine-xfrmdqgv2manager-tab3-ux-moi.png)
+
 ## [v.3.26.1209.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612093-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Adapter] Chuẩn hóa kết xuất `MA_NGHE_NGHIEP` và `MA_DAN_TOC` theo Quyết định 3412/QĐ-BYT cho hồ sơ liên thông SKSS/BMTE Bộ Y tế.
 - 🐛: [OTH.Adapter] Khắc phục lỗi Cổng SKSS/BMTE trả về `["MA_NGHE_NGHIEP không hợp lệ"]` do lấy mã nội bộ `manghe`/`madt`. Chuyển sang ánh xạ `current.dmnghe.ma4750` (trẻ em `< 6` tuổi để trống `""`, fallback `"00000"`) và `current.dmdantoc.ma4750` (trống hoặc `"56"` fallback sang `"99"`).
