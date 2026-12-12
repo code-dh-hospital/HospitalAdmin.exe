@@ -6,6 +6,17 @@
 
 #
 
+## [v.3.26.1212.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612121-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612121-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612121-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosAdmin, OTH.XForms.v.1.0, OTH.Adapter, OTH.Entity.v.1.0, OTH.Common] Bổ sung chức năng Cấu hình & Quản lý đồng bộ Giấy chứng sinh (Mẫu 01), Giấy báo tử về Kho dữ liệu ngành Y tế TP.HCM (KDL-YT-API-POST v1.0) dưới menu `Công cụ hỗ trợ` -> `Kho dữ liệu SYT TP.HCM`.
+- 🐛: Không (tính năng mới).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1099
+- 📗: Cấu hình lưu tại `current.coderun` (`EOptionSytHcmKdl`), trạng thái & lịch sử lưu tại `current.uuid_state` (tiền tố `syncsythcm`). Mô tả: [Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHO-DU-LIEU-SYT-HCM/Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md).
+- 📕: Quản trị hệ thống -> Công cụ hỗ trợ -> Kho dữ liệu SYT TP.HCM (Cấu hình & Kết nối + Quản lý & Đồng bộ GCS/GBT).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-hospitaladmin-frmmain-menu-sythcm.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-hospitaladmin-xfrmsythcmkdlconfig-live-tab1-ketnoi.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-hospitaladmin-xfrmsythcmkdlmanager-live-tab3-gbt-datiepnhan.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-hospitaladmin-xfrmsythcmkdlmanager-live-tab4-lichsuapi-http200.jpg)
+
 ## [v.3.26.1212.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612120-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612120-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612120-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosAdmin, OTH.XForms.v.1.0, OTH.Adapter] Tổng hợp sửa lỗi review #59692 & kiểm thử E2E #59889 cho phân hệ Liên thông Bệnh truyền nhiễm (eCDS): tách tài khoản kết nối độc lập Đào tạo/Chính thức, ngắt lô khi sai mật khẩu, phân quyền Admin trên `mnuEcdsConfig`, truyền đúng tài khoản HIS, hoàn thiện Tab 5 Sốt rét, nạp lịch sử Tab 3 on-demand và đồng bộ danh mục bất đồng bộ.
 - 🐛: Khắc phục crash `InvalidCastException` (`smallint` `uuid_state.state`), lệch index `_cboLoaiDt`, bind `_lueXaQuanLy` sang `CatDonVi`, fallback `NgayRaVien` tử vong `ravien = 0`, `NULLIF` `dmdantoc.ma4750`, tối ưu `LookupPatientByKeyword` và xuất `.csv` UTF-8.
