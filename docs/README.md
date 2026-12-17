@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1217.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Ghi nhận cập nhật từ thư viện `DH.ChuKySo`: hoàn thiện fallback nhãn động `GetTenLoaiCts` trên màn hình Thông Tin CTS (tránh in nhầm `"0 - SoftDream"` cho loại CKS ngoài `{0, 1, 3}`) và bảo toàn stack trace gốc (`throw;`) trong `CTSAdapter.GetDanhSachCtsXmlActive`.
+- 🐛: Vá hậu kiểm toán `TOLAPTRINH#201#issuecomment-64681` và cập nhật ảnh bằng chứng E2E đọc rõ nội dung hộp thoại `XMsgBox.Warn` chặn trùng `xml = 1`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/201#issuecomment-64681 (hdhiswork/TOLAPTRINH#201)
+- 📗: Zero-DDL (không thay đổi cấu trúc bảng `current.dmcts`).
+- 📕: Tài liệu mô tả chi tiết: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-tolaptrinh-201-chan-trung-cts-xml-va-cboloai.md
+![E2E Sau sửa: Chặn cứng trùng CTS ký XML BHXH bằng XMsgBox.Warn đọc rõ danh sách dòng trùng](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-201/202612171253-debug-image-admin-frmthongtincts-chan-trung-xml-xmsgbox-ro-net-201.png)
+
 ## [v.3.26.1217.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612171-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612171-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612171-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Ghi nhận dồn nhật ký EXE cho **PA 1 (`YEUCAU#1131`)** từ `OTH.Entity`, `OTH.XForms`: bổ sung checkbox `Truyền mã tra cứu (hddtprefixfkey) vào trường BuyerCode khi phát hành HĐĐT MISA` (`V_MisaSendBuyerCodeByPrefixFKey`, mặc định TẮT `NotUse = 0`) trên màn hình **Cấu hình hóa đơn điện tử** (`XFrmHisOption`).
 - 🐛: Không sửa mã nguồn C# trên `HospitalAdmin`; tương thích ngược nhị phân 100% và dựng UI động trên `XFrmHisOption.cs` không gây xung đột.
