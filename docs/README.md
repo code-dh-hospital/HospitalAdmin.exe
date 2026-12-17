@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1217.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612173-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612173-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612173-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Không có (cập nhật bản phát hành kèm `OTH.Entity` `1.26.1217.3` và `OTH.Adapter` `1.26.1217.5`).
+- 🐛: Khắc phục lỗi xuất XML2 4750 và in Bảng kê 6556 mẫu 697 sai đơn giá & tỷ lệ thanh toán đối với thuốc thanh toán theo tỷ lệ (`0 < tyle_tt < 100`) theo phương án PA-M3 (`xSQLTHUOC.cs`, `EBKChiPhiKCB.cs`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1139
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Giữ nguyên quy ước gốc `giabhyt` lưu giá đã nhân tỷ lệ.
+- 📕: Tài liệu mô tả hệ thống: [Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md](../../Mo-ta-he-thong/BHXH/Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md) ([GitHub](https://github.com/code-dh-hospital/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md)).
+  ![LOI#1139 XML02 trước/sau (BV Tâm Phúc)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1139/debug-image-admin-xfrmbkxuatxml4750-xml02-pam3-truoc-sau.png)
+  ![LOI#1139 Bảng kê 697 trước/sau (BV Tâm Phúc)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1139/debug-image-admin-xfrmbkhosokcb-bangke-pam3-truoc-sau.png)
+
 ## [v.3.26.1217.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612172-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Ghi nhận cập nhật từ thư viện `DH.ChuKySo`: hoàn thiện fallback nhãn động `GetTenLoaiCts` trên màn hình Thông Tin CTS (tránh in nhầm `"0 - SoftDream"` cho loại CKS ngoài `{0, 1, 3}`) và bảo toàn stack trace gốc (`throw;`) trong `CTSAdapter.GetDanhSachCtsXmlActive`.
 - 🐛: Vá hậu kiểm toán `TOLAPTRINH#201#issuecomment-64681` và cập nhật ảnh bằng chứng E2E đọc rõ nội dung hộp thoại `XMsgBox.Warn` chặn trùng `xml = 1`.
