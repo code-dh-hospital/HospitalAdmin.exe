@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` cho phân hệ Liên thông Bệnh truyền nhiễm (eCDS): sửa ánh xạ Nghề nghiệp (`TE1`/`LR`/`TM`/`DV`/`100`/`TN`/`NT2`/`KH`), bảo vệ `SyncThonByCachedXa` & `SaveSharedMappingsFromUi`, tối ưu `dmxa4750`, sửa `XFrmEcdsCaseEditor` (Thôn, Tử vong, G6PD) và gỡ toàn bộ ảnh rò rỉ PII cũ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
+- 📕: Đối soát E2E trên `HospitalAdmin.exe` (`tra_tracu_sobhxh3220_17112026`, `17/11/2026`, 0% PII):
+  - ![AutoMap Nghề nghiệp TE1](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612181449-459_e2e-66064-config-nghe-te1.png)
+  - ![Tab 5 Sốt rét G6PD](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612181427-454_capture_e2e-65452-admin_1797603803182.png)
+
 ## [v.3.26.1218.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612181-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612181-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612181-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tích hợp bản cập nhật `OTH.Adapter` & `OTH.XForms.v.1.0` cho phân hệ Quản lý & Cấu hình Liên thông Bệnh truyền nhiễm (eCDS QĐ 4039): Tab `Ánh xạ Dân tộc & Nghề nghiệp (dùng chung)`, `LookUpEdit` tìm kiếm cho Thôn/Ấp, Phân loại lâm sàng, Đơn vị XN, Cơ sở chuyển tuyến.
 - 🐛: Khắc phục lấy Xã/Phường 2 cấp (`maxa2cap`), reset Thôn khi đổi Xã, tách khóa ánh xạ `his:`/`4750:` (Khmer `58` không bị Tày `6` ghi đè), và đồng bộ 100% 20 enum theo OpenAPI `gs.vadp.gov.vn/public/api-docs/fast-api`.
