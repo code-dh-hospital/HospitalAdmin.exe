@@ -6,6 +6,12 @@
 
 #
 
+## [v.3.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612210-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành HospitalAdmin.exe với HosAdmin.dll và bộ thư viện PACS Việt Tiến của YEUCAU#1138.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1138
+- 📗: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PACS/Mo-ta-yeucau-1138-viettien-modern-pacs.md
+- 📕: Vào Công cụ hỗ trợ → Cấu hình kết nối Hệ thống PACS → Việt Tiến (JSON REST). Chỉ bật tại cơ sở thật sau khi đối chiếu mẫu ACK của đối tác.
+
 ## [v.3.26.1218.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612182-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` cho phân hệ Liên thông Bệnh truyền nhiễm (eCDS): sửa ánh xạ Nghề nghiệp (`TE1`/`LR`/`TM`/`DV`/`100`/`TN`/`NT2`/`KH`), bảo vệ `SyncThonByCachedXa` & `SaveSharedMappingsFromUi`, tối ưu `dmxa4750`, sửa `XFrmEcdsCaseEditor` (Thôn, Tử vong, G6PD) và gỡ toàn bộ ảnh rò rỉ PII cũ.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
