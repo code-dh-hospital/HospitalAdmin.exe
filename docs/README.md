@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1222.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612223-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612223-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612223-NasDHSolutions.json)</sup></sup></sub>
+- ✨: YEUCAU#1142: HospitalAdmin.exe: Công cụ hỗ trợ > Cấu hình tùy chọn quản trị > Tab 3 “Quản lý kho Dược + Nhà thuốc” (bật tính năng, gán kho theo tài khoản cho Medicine / SecondStore / Printer).
+- 🐛: Đóng gói lại với DLL đã phát hành của YEUCAU#1142 (không đổi mã nguồn EXE): OTH.Adapter 1.26.1222.1, OTH.XForms 1.26.1222.0, OTH.XForms.v.1.0 1.26.1222.5, LibraryApp 4.26.1222.0, HosMed.Core 3.26.1222.0, HosPrinter 3.26.1222.3.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1142
+- 📗: Zero-DDL — 1 dòng `current.coderun.option_phanquyen_kho_duoc_nt` (mặc định tắt => hành vi cũ 100%).
+- 📕: Chi tiết: [Mo-ta-yeucau-1142-chon-kho-cap-phat-theo-tai-khoan.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHOADUOC-NHATHUOC/Mo-ta-yeucau-1142-chon-kho-cap-phat-theo-tai-khoan.md) (Local: [Mo-ta-he-thong](../../Mo-ta-he-thong/KHOADUOC-NHATHUOC/Mo-ta-yeucau-1142-chon-kho-cap-phat-theo-tai-khoan.md))
+  - ![HospitalAdmin Tab 3](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1142/debug-image-hosadmin-xfrmoptionadmin-tab3.png)
+
 ## [v.3.26.1222.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-NasDHSolutions.json)</sup></sup></sub>
 - ✨: TOLAPTRINH#238 (PA A-V2): Đóng gói `OTH.Entity.dll` & `OTH.XForms.v.1.0.dll` bổ sung tùy chọn **Bắt đầu thực hiện: Mặc định để trống NV thực hiện & nhớ NV đã chọn trong phiên (khi không chọn ê-kíp)** cùng danh sách Loại CLS áp dụng trên `XFrmOptionCLS`.
 - 🐛: Nới chiều cao form `XFrmOptionCLS` (`898×630`) không cắt chữ; bật/tắt có hiệu lực tức thì sang `Diagnose` đang mở mà không cần khởi động lại.
