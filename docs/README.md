@@ -6,6 +6,18 @@
 
 #
 
+## [v.3.26.1222.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612222-NasDHSolutions.json)</sup></sup></sub>
+- ✨: TOLAPTRINH#238 (PA A-V2): Đóng gói `OTH.Entity.dll` & `OTH.XForms.v.1.0.dll` bổ sung tùy chọn **Bắt đầu thực hiện: Mặc định để trống NV thực hiện & nhớ NV đã chọn trong phiên (khi không chọn ê-kíp)** cùng danh sách Loại CLS áp dụng trên `XFrmOptionCLS`.
+- 🐛: Nới chiều cao form `XFrmOptionCLS` (`898×630`) không cắt chữ; bật/tắt có hiệu lực tức thì sang `Diagnose` đang mở mà không cần khởi động lại.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/238
+- 📗: Zero-DDL; lưu trong `current.coderun` (`code = 'EOptionCLS'`).
+- 📕: Hướng dẫn thao tác & lưu đồ Mermaid theo từng tổ hợp tùy chọn: [Mo-ta-tolaptrinh-238-batdau-trong-nvth.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DIAGNOSE/Mo-ta-tolaptrinh-238-batdau-trong-nvth.md)
+![HospitalAdmin XFrmOptionCLS — Tắt vs Bật tùy chọn trống NV thực hiện](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-238/202612212352-964_debug-image-hosadmin-xfrmoptioncls-tolaptrinh-238-before-after.png)
+![Diagnose XFrmBatDauThucHienCDHA — Tắt option vs Ca 1 trống vs Ca 2 nhớ phiên RAM vs Cập nhật dath=4](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-238/202612212352-965_debug-image-diagnose-xfrmbatdauthuchien-tolaptrinh-238-before-after.png)
+![HospitalAdmin XFrmOptionCLS — Trạng thái bật đủ 6 dòng](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-238/202612212352-capture_qa-238-admin_1797896734875.png)
+![Diagnose XFrmBatDauThucHienCDHA — Ca 1 mặc định trống cả 3 ô](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-238/202612212352-capture_qa-238-diag_1797896812381.png)
+![Diagnose XFrmBatDauThucHienCDHA — Ca 2 tự nhớ NV thực hiện & Máy trong phiên RAM](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-238/202612212352-capture_qa-238-diag_1797896852614.png)
+
 ## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` (`1.26.1222.0`) & `OTH.XForms.v.1.0` (`1.26.1222.1`) (eCDS): ẩn checkbox `Không có CCCD` khi tạo ca mới (chỉ cho phép khi cập nhật ca cũ có `ID eCDS`) và khóa `Không có SĐT` với trẻ `< 12` tuổi trên `XFrmEcdsCaseEditor`.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
