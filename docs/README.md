@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1222.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612220-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` (eCDS): ẩn checkbox `Không có CCCD` khi tạo ca mới (chỉ cho phép khi cập nhật ca cũ có `ID eCDS`) và khóa `Không có SĐT` với trẻ `< 12` tuổi trên `XFrmEcdsCaseEditor`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
+- 📕: Đối soát E2E trên `HospitalAdmin.exe` (`tra_tracu_sobhxh3220_17112026`, 0% PII):
+  - ![Ca mới ẩn Không có CCCD](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612210902-471_e2e-66328-newcase-cccd-sdt-adult.png)
+  - ![Trẻ < 12 tuổi khóa Không có SĐT](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612210902-472_e2e-66328-child-under12-sdt.png)
+  - ![Ca cũ có ID hiện Không có CCCD](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612210902-473_e2e-66328-existingcase-cccd-bypass.png)
+
 ## [v.3.26.1221.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612213-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612213-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612213-NasDHSolutions.json)</sup></sup></sub>
 - ✨: TOLAPTRINH#232: đóng gói `DH.ChuKySo.dll` mới: Danh mục -> Danh mục chứng thư số có nút **Kiểm tra dịch vụ ký số** (trạng thái, `cks.url`, URL kiểm tra, mã HTTP, tên dịch vụ, thời gian phản hồi), kiểm tra ở luồng nền tối đa 5 giây.
 - 🐛: Quản trị viên kiểm tra được dịch vụ ký số còn chạy / đúng bản / có chậm không trước khi bác sĩ ký, thay vì chỉ thấy lỗi lúc ký.
