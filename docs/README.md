@@ -6,6 +6,73 @@
 
 #
 
+## [v.3.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612270-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Bổ sung không gian **Bệnh án ngày (Hồ sơ EMR)** ngay trong màn hình Khám bệnh (hỗ trợ đầy đủ **BANT Chung 20**, **RHM 21**, **YHCT 26**), thay thế tab `DS Bệnh án ngày` khi bật tùy chọn; giữ nguyên 100% quy trình cũ khi tắt.
+- **Đường dẫn cấu hình bật/tắt (UI thực tế HIS → nghiệp vụ):**
+  1. **Mặc định sau cập nhật: TẮT (`false`)** — không làm thay đổi màn hình Khám bệnh của bệnh viện chưa triển khai.
+  2. Mở **`HospitalAdmin.exe`** → menu trái **`Cấu hình hệ thống`** → **`Cấu hình tùy chọn quản trị`** (`XFrmOptionAdmin`) → tab **`Khám bệnh`** → nhóm **`Hồ sơ Bệnh án ngày (EMR) tại màn hình Khám bệnh`**.
+  3. Bấm **`Chỉnh`** → tick **`Bật hồ sơ Bệnh án ngày (EMR) tại màn hình Khám bệnh`** (hoặc bấm liên kết **`Xem hướng dẫn triển khai & sử dụng (Wiki)`** để mở tài liệu chi tiết) → bấm **`Lưu`**.
+  4. Đóng và mở lại **`Prescription.exe`** → menu trái **`Khám bệnh`** (`FrmKhamBenh`) để nạp cấu hình mới.
+- **Quy trình thao tác từng bước trên UI thực tế:**
+  1. Tại **`FrmKhamBenh`** → tab **`Đăng ký`** → chọn radio **`BANT`** → chọn dòng bệnh nhân → bấm nút **`Khám bệnh`** → chuyển sang tab **`Bệnh án ngày (Hồ sơ EMR)`**.
+  2. **Cây hồ sơ EMR trái:** xem cột **`Trạng thái CKS`** (`Số hóa`, `Chưa nhập`, `Chưa ký số`, `Đã ký số`, cảnh báo đỏ **`Thiếu <<SIGN>>`**); dùng ô **`Tìm phiếu...`**, bộ lọc trạng thái, nút **`? F1`** (hướng dẫn nổi), **`Làm mới`** (tải lại cây, trạng thái và dữ liệu Tổng kết), **`Mẫu BA ▾`** (chỉ hiện khi bật PR #817 và đã có bảng `current.bant_mau`).
+  3. **Mở từng tờ (đa tab phải):** mỗi tab gồm 2 nút pill **`Nhập liệu`** (nhúng form gốc `FrmBANT*` / `FrmTKBANT*`, tự mở đúng tab **`Tổng kết`**; tự mở khóa nút **`Chỉnh`** khi có diễn biến trong ngày `qtdieutri` và khóa sửa toàn bộ khi đã ra viện `ravien = 1`) và **`Trang in / Ký số`** (thanh gọn 1 hàng chứa `In`, `‹ 1/1 ›`, `Toàn trang`, `Vừa rộng`, `Ký số`, `Ký BADT`, `Trình ký`, `Ký lần 1`, `Hủy ký 1`, `Từ chối`).
+  4. **Xử lý mẫu thiếu `<<SIGN>>` (KHÔNG tự bơm tọa độ cứng):** hệ thống giữ nguyên mẫu, vẫn xem trước/in giấy bình thường, hiện dải vàng mảnh trên đầu tab **`Trang in / Ký số`** và khóa 6 nút ký số.
+     - **Tài khoản thường & QTPH phân hệ (`qAdmin`):** chỉ thấy thông báo *"Mẫu chưa cấu hình ký số (<<SIGN>>) — liên hệ Quản trị để thiết lập."* (ẩn hoàn toàn nút Thiết kế và nút Rà soát theo `YEUCAU#947`).
+     - **Tài khoản Quản trị hệ thống:** bấm nút **`Thiết kế & Chèn <<SIGN>>`** ngay trên dải vàng (hoặc bấm nút **`Rà soát <<SIGN>>`** cạnh nút `Làm mới` → bấm **`[Thiết kế]`** trên từng dòng mẫu thiếu) để mở đúng **`XRDesignForm`** mẫu gốc (tuyệt đối không mở trang trắng, chặn cứng Lưu rỗng) → dùng dropdown **`Chèn chữ ký / EMR ▼`** → bấm **`Lưu`** → hệ thống tự làm mới tab và mở khóa ký số.
+  5. **Gộp & ký hàng loạt (`PHIEU GOP`):** tick các tờ trên cây trái → chọn **`Phiếu gộp & Ký hàng loạt (PHIEU GOP)`** → bấm **`Xem gộp PDF`** (tự khử trùng nếu tick cả `Phiếu khám vào viện` và `Tờ I`, ẩn sạch chữ thô `<<SIGN>>`), **`Xuất PDF`**, **`In tất cả`**, hoặc **`Ký tờ đã tick`**.
+- **Yêu cầu CSDL:** **`Zero-DDL`** (tương thích PostgreSQL `9.4+`; không cần chạy script SQL Admin). Cấu hình lưu tại `current.coderun` (`code = "khambenh_option"`, nhánh `EmrBant.BatHoSoEmrTaiKhamBenh`).
+- **Phiên bản tương thích đợt phát hành B4:** `OTH v1.26.1227.0`, `OTH.Adapter v1.26.1227.0`, `DH.XML4750 v1.26.1227.0`, `OTH.XForms.v.1.0 v1.26.1227.0`, `OTH.XForms v1.26.1227.0`, `XtraRPT v3.26.1227.0`, `HosPre.Reports v1.26.1227.0`, `HospitalAdmin v3.26.1227.0`, `Prescription v3.26.1227.1`.
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kham-benh-Ho-so-EMR-BANT-ngay-PR-814) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/kham-benh/ho-so-emr-bant-ngay-pr-814.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: Phát hành kèm `OTH.XForms.v.1.0` để khách hàng sử dụng ngay công tắc bật/tắt **Hồ sơ Bệnh án ngày (EMR)** (mặc định TẮT) và liên kết Wiki hướng dẫn tại **`Cấu hình hệ thống` → `Cấu hình tùy chọn quản trị` → Tab `Khám bệnh`**.
+- 🐛: Không thay đổi luồng quản trị hiện hữu.
+- ☑: Tham chiếu Item #263 (`PR #814`, tích hợp `YEUCAU#947`, `e8074`, `e8128`, `e8221`, `e8448`, `e8550`, `e8587`, `e8647`, `e8854`, `e8872`, `e9086`).
+- 📗: Zero-DDL 100% (tương thích PostgreSQL `9.4+`). Cấu hình lưu tại `current.coderun` (`code = "khambenh_option"`, nhánh `EmrBant`). Query popup `Rà soát <<SIGN>>` chỉ lấy metadata + boolean (`14.829 ms` trên `EXPLAIN ANALYZE`, không kéo cột nặng `xmlreport` về RAM).
+- 📕: Đã build Release sạch toàn bộ cây DAG (`0` lỗi), review độc lập chỉ-đọc (`0 P0 / 0 P1` sau vá trọn bộ phát hiện của `Gemini Neon XHigh` và reviewer độc lập), kiểm chứng E2E WinForms qua `dh-his-bridge v3.31.2` (`blockSigning=true`, `eInvoiceMode=block`, `outboundNetMode=block_external`, `aliveCount=0`, `0% PII`, `13/13` ảnh S3 `HTTP 200`, `0` đụng row `4,183 B` `TT32_YHCT` trên `pknp_26122026_full`):
+  - **Video E2E đầy đủ (BA YHCT 26):** https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612260340-item263_pr814_full_e2e_yhct26.mp4
+  - **[P0-1] Designer nạp đủ 7 band / 98 control cho mẫu chưa có trong DB (`pknp_26122026_full`):** ![pr814_p01_designer_loaded_full_bangoaitruchung.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-263/202612270003-842_pr814_p01_designer_loaded_full_bangoaitruchung.png)
+  - **[P0-2] YHCT (26) Tờ III mở đúng tab `Tổng kết` (`tabIdxTk: 4`), khóa `Chỉnh` khi `ravien = 1` & badge `Thiếu <<SIGN>>`:** ![pr814_p02_yhct26_to3_tongket_ravien1_locked.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612270004-843_pr814_p02_yhct26_to3_tongket_ravien1_locked.png)
+  - **[P0-EXTRA-2] `PHIEU GOP` trang 1 (`DEMO YHCT 26 NP`, `4/4 tờ · 8 trang`, khử trùng `vaovien`+`to1`, `Mã số lưu trữ` không cắt):** ![pr814_phieugop_dedup_page1.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-263/202612270006-847_pr814_phieugop_dedup_page1.png)
+  - **[P0-EXTRA-2] `PHIEU GOP` trang 3 (`Tờ I`, `0` chữ thô `<<SIGN>>`, `0` lặp `Page1`):** ![pr814_phieugop_dedup_page3_to1.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612270006-848_pr814_phieugop_dedup_page3_to1.png)
+  - **[P0-EXTRA-1] Non-admin (`ldhoanp`, `YEUCAU#947`) ẩn nút `Thiết kế & Chèn <<SIGN>>` & `Rà soát <<SIGN>>`, khóa 6 nút ký:** ![pr814_yc947_nonadmin_hidden_design_audit.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-263/202612270007-849_pr814_yc947_nonadmin_hidden_design_audit.png)
+  - **[P0-2] PKPN (`96148`) Chung (20) `ravien = 0` có diễn biến ngày: nút `Chỉnh` mở & giữ sau `Làm mới`:** ![pr814_p02_pkpn_chung20_ravien0_btnChinhTK_enabled.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612270008-850_pr814_p02_pkpn_chung20_ravien0_btnChinhTK_enabled.png)
+  - **[NoSign #1] User thường thiếu `<<SIGN>>` (dải vàng chỉ dẫn liên hệ Quản trị):** ![pr814_final_01_user_nonadmin_thieusign_clean.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-751_pr814_final_01_user_nonadmin_thieusign_clean.png)
+  - **[NoSign #2] Admin dải vàng & nút `[Thiết kế & Chèn <<SIGN>>]`:** ![pr814_final_02_admin_banner_crisp.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-755_pr814_final_02_admin_banner_crisp.png)
+  - **[NoSign #3] Admin popup `Rà soát mẫu thiếu <<SIGN>>` (không kéo `xmlreport` về RAM):** ![pr814_final_03_admin_audit_dialog_crisp.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-756_pr814_final_03_admin_audit_dialog_crisp.png)
+  - **[NoSign #4] Admin mở `XRDesignForm` kèm dropdown `Chèn chữ ký / EMR ▼`:** ![pr814_final_04_admin_report_designer.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-757_pr814_final_04_admin_report_designer.png)
+  - **[NoSign #5] `Trang bìa SỐ HÓA` khóa 6 nút ký & không cảnh báo thiếu `<<SIGN>>`:** ![pr814_final_05_sohoa_bia_0pii.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-759_pr814_final_05_sohoa_bia_0pii.png)
+  - **[NoSign #6] Hồi quy Option TẮT giữ nguyên tab `DS Bệnh án ngày`:** ![pr814_final_06_option_off_regression.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-754_pr814_final_06_option_off_regression.png)
+  - **[NoSign #7] Hồi quy `PHIEU GOP` hết ký tự ô vuông `□`:** ![pr814_final_07_phieugop_0pii_v2.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-263/202612261653-761_pr814_final_07_phieugop_0pii_v2.png)
+
+### HospitalAdmin.v.3.26.1223.1
+
+- ✨: Phát hành đồng bộ OTH.Adapter (1.26.1223.4) + OTH.XForms.v.1.0 (1.26.1223.1): bổ sung tab Khám bệnh trên XFrmOptionAdmin (tạo động, không sửa Designer.cs, có icon tab, GroupControl riêng, tiêu đề/chức năng đậm, padding 2) để cấu hình current.coderun (code = "khambenh_option", Zero-DDL, mặc định false).
+- 🐛: Bảo toàn 100% hành vi cũ khi tùy chọn TẮT (mặc định).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1151
+- 📗: Zero-DDL, tương thích PG 9.2+.
+- 📕: Kiểm thử E2E qua dh-his-bridge v3.30.4 (0% PII, HTTP 200):
+  - HospitalAdmin → XFrmOptionAdmin → tab Khám bệnh (icon tab, group cấu hình riêng, tiêu đề/chức năng đậm, padding 2, mặc định TẮT): ![admin-tab-khambenh-polished](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1151/202612230650-803_debug-image-admin-optionadmin-1151-tab-khambenh-polished.png)
+  - Tab DS Bệnh án ngày — lọc Đã XN nhưng thiếu giờ (đúng 1 ca, chữ cam đậm): ![tab-dsbantngay-thieu-gio](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1151/202612230643-799_debug-image-prescription-khambenh-1151-tab-dsbantngay-thieu-gio.png)
+  - Tab DS Bệnh án ngày — Tất cả (Tổng: 78 | Chưa KT: 44 | Đã KT: 34 | Thiếu giờ XN: 1): ![tab-dsbantngay-all-78](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1151/202612230644-800_debug-image-prescription-khambenh-1151-tab-dsbantngay-all-78.png)
+  - Mở FrmTKBANTChung từ tab DS Bệnh án ngày (Option TẮT — không thanh đáy, không popup): ![tkbantchung-off](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1151/202612230644-801_debug-image-prescription-tkbantchung-1151-option-off-no-bar.png)
+  - Khử nhân đôi 2612005089 (1 dòng) → mở thẳng FrmTKBANTYHCT (Option TẮT): ![tkbantyhct-off](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1151/202612230646-802_debug-image-prescription-tkbantyhct-1151-2612005089-option-off.png)
+
+<div align="center">
+
+# Nhật ký thay đổi</div>
+
+<div align="center" style="font-size:xx-small">(✨: Tính năng, chức năng mới. 🐛: Chỉnh lỗi. ☑: Giải quyết công việc, issue) </div>
+
+#
+
 ## [v.3.26.1226.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612260-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612260-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612260-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Triển khai tính năng **Bệnh án mẫu ngoại trú YHCT (PA 2 — `current.bant_mau`)** & **Trình thiết kế / áp dụng trực quan bằng `XtraReport`** (100% DevExpress v17.1): quản lý đa mẫu Toàn viện + Cá nhân BS (`FrmBantMauDesigner`, `FrmBantMauPicker`, `FrmBantMauPickPatient`), nút `Bệnh án mẫu` trên cả **`FrmTKBANTYHCT` (đầy đủ 47/47 trường)** lẫn **`FrmBANTYHCT` (nhận viện 12/47 trường giao nhau, mặc định xem trước Tờ I `19/BV-01`)**, `cboLoaiHsbaBant` trên `FrmKhamBenh` lấy động từ `EnumMauBenhAn`, thanh công cụ `DocumentViewerBarManager` (khóa Print/Export ở preview mẫu), `Xem đầy đủ (F11)`, lưu layout splitter, và **Hướng dẫn từng bước dạng Spotlight Overlay (`F1`) + `SuperToolTip`** (`BantMauGuideTour`). Công tắc bật/tắt tập trung fail-closed tại `HospitalAdmin` → Tab `Khám bệnh` (`current.coderun`, `code='khambenh_option'`, mặc định TẮT). Giữ nguyên 100% `ClsGiaTriMacDinh` (PR #703).
 - 🐛: Vá tự cấp `txtSoLuu` (`GetSoLuuTru()`) khi áp mẫu `tabTongKet` (`ba.soluutru=2`, chống cấp trùng số lưu khi đã có số), vá mất dữ liệu chưa lưu khi chuyển tab trên `FrmTKBANTYHCT` (`_bantMauDirtyTabs`), vá fail-closed audit `WriteNhatKy`, cô lập mẫu cá nhân tại SQL, đồng bộ `MaxLength` 255/500/1000 tránh lỗi PG `22001`, và chặn bật công tắc khi chưa có bảng `current.bant_mau`.
