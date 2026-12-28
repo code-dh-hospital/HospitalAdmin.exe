@@ -6,6 +6,30 @@
 
 #
 
+## [v.3.26.1228.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612283-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612283-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612283-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Phát hành `HospitalAdmin.exe v.3.26.1228.3` tích hợp `OTH.XForms.v.1.0 v.1.26.1228.1` và `LibraryApp v.4.26.1228.0`: gắn trực tiếp liên kết Wiki hướng dẫn triển khai & sử dụng (`Xem hướng dẫn triển khai & sử dụng (Wiki) ↗`) trên Tab 3 `Quản lý kho Dược + Nhà thuốc` (`UcQuanLyKhoDuocNT`) của màn hình `Cấu hình tùy chọn quản trị hệ thống` (`XFrmOptionAdmin`), đồng bộ cùng bản vá mở lại 3 hàng trên `HospitalPrinter → Cấu hình máy` (`PA-1`).
+- **Tài liệu hướng dẫn triển khai & sử dụng (Wiki):** [Kho dược — Cấu hình nhiều kho dược trên cùng máy tính](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kho-duoc-Cau-hinh-nhieu-kho-duoc-tren-cung-may-tinh) (đã kiểm chứng `HTTP 200`, bao phủ cả luồng cũ và luồng phân quyền kho `YEUCAU#1142`).
+- **Yêu cầu CSDL:** **`Zero-DDL`** (tương thích hoàn toàn **PostgreSQL `9.4+`**).
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [HospitalAdmin | OTH.XForms.v.1.0 | LibraryApp | `PR #861` (`d56b18afc9`)] Phát hành `HospitalAdmin.exe v.3.26.1228.3` (tích hợp `OTH.XForms.v.1.0 v.1.26.1228.1` & `LibraryApp v.4.26.1228.0`):
+  - Bổ sung `HyperlinkLabelControl` `lnkHuongDanKhoDuoc` (`Xem hướng dẫn triển khai & sử dụng (Wiki) ↗`) trên Tab 3 `UcQuanLyKhoDuocNT` (bấm được cả ở chế độ Xem và Chỉnh, bọc `try/catch` + `XMsgBox.Warn` khi lỗi mở trình duyệt).
+  - Đồng bộ `LibraryApp v.4.26.1228.0` (mở lại 3 hàng trên `HospitalPrinter → Cấu hình máy`, bảo toàn `681×375` cho `Medicine`/`SecondStore` và `681×569` cho `Prescription`/`Diagnose`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/292
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`.
+- 📕: Build Release `0` lỗi, review độc lập chỉ-đọc `0 P0 / 0 P1`, E2E MCP (`dh-his-bridge` v3.31.3) PASS toàn bộ Case 1–5 + Admin Tab 3 + PG 9.4 (`0% PII`, 5/5 ảnh S3 `HTTP 200`):
+  - **Bổ sung `e10055` — `HospitalAdmin` Tab 3 (`UcQuanLyKhoDuocNT`) link Wiki:** ![1278_t292-case6-admin-tab3-wiki-clean.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612281120-1278_t292-case6-admin-tab3-wiki-clean.png)
+  - **Case 1 & 2 — `HospitalPrinter` Trước vs Sau (`681×375` → `681×456` + `Chọn kho...` + link Wiki):** ![1285_t292-compare-printer-before-after.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612281120-1285_t292-compare-printer-before-after.png)
+  - **Case 3 — Hồi quy `HospitalMedicine` & `HospitalSecondStore` (`681×375`, 0 ghi đè chéo):** ![1286_t292-compare-regression-med-sec.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612281120-1286_t292-compare-regression-med-sec.png)
+  - **Case 4 — Hồi quy `Prescription` & `Diagnose` (`681×569`):** ![1287_t292-compare-regression-pre-diag.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612281120-1287_t292-compare-regression-pre-diag.png)
+  - **Case 2c — CSDL cũ PG `9.4` thiếu cột `phankhu_ky` (tự khóa, không crash):** ![1284_t292-case2c-printer-nophankhuky-pg94.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612281120-1284_t292-case2c-printer-nophankhuky-pg94.png)
+
 ## [v.3.26.1228.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612282-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612282-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612282-NasDHSolutions.json)</sup></sup></sub>
 ---
 ### [2026-12-28] TOLAPTRINH#271 (Epic 2/6 · GIUONG-BENH-V2.7) — Chuẩn hóa Danh mục Giường bệnh 10 cột BHXH, mã QĐ 3556, Import/Export CSV–XLSX & xFrmRemoveMagiuong
