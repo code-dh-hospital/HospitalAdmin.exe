@@ -6,6 +6,27 @@
 
 #
 
+## [v.3.26.1229.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612291-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612291-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612291-NasDHSolutions.json)</sup></sup></sub>
+### TOLAPTRINH#273 (Epic 4/6 · GIUONG-BENH-V2.7) — Vá 8 Bug XML 130 / QĐ 3556 & Cổng Kiểm toán Pre-XML130 Giường bệnh
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Mục đích:** Tích hợp bộ DLL `OTH.Entity`, `OTH.Adapter`, `OTH.XForms` cho `HospitalAdmin.exe`: vá dứt điểm 8 bug kết xuất `XML 130 / QĐ 3556` (`XML-BUG-01..08`) và dựng Cổng Kiểm toán `Pre-XML130` Giường bệnh (`X01..X07` — `XFrmPreXml130GiuongAudit`) trên màn hình **Kiểm tra xuất XML4750 (`XFrmBKXuatXML4750`)**. Không sửa mã nguồn C# của EXE này.
+- **Yêu cầu CSDL:** **Zero-DDL 100%**, tương thích **PostgreSQL 9.4+**, mặc định tắt (`BatCongKiemTraPreXml130 = false`) bảo toàn 100% BV xuất `QĐ 3176`.
+- **Tài liệu đặc tả (DH-02):** [Mo-ta-va-8-bug-XML130-giuong-benh-Pre-XML130-tolaptrinh-273.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-va-8-bug-XML130-giuong-benh-Pre-XML130-tolaptrinh-273.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [HospitalAdmin | `TOLAPTRINH#273` & `TOLAPTRINH#254`] Tích hợp bản vá 8 bug XML 130 (`XML-BUG-01..08`) và Cổng Kiểm toán Pre-XML130 (`XFrmPreXml130GiuongAudit` + 1-click Map 3556 / Tách dòng gộp) vào `XFrmBKXuatXML4750`.
+- 🐛: Vá lệch biên `<= 240p` (`09`/`0`), rỗng `NGAY_KQ` & `NGAY_TH_YL` dòng `GB`, sai tiền `T_BNTT` khi `giabhdm=0 && tile<100`, ghi đè mất `cd.ma_giuong`, tự nối `H001/K001` trái QĐ 3556, thiếu `.MA_KHOA_NAM` khi mượn giường, mất chênh lệch giường DV `Y=3`, và thiếu check `xml130.bang3.ma_giuong >= 50`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/273 · https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/254
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN (ANALYZE, BUFFERS)`: `tuan_dbgovap_full:5437` `3.863 ms`, `an_thotnot:5436` `0.516 ms`, `emr_tracu:5433` `0.885 ms`.
+- 📕: Unit test `26/26 PASS`, review độc lập **`0 P0 / 0 P1 / 0 P2`**, E2E MCP (`dh-his-bridge v3.31.4`, `extract_bhxh_xml`, `0% PII`, 6 ảnh + 1 video S3 `HTTP 200`):
+  - **Bổ sung Vòng 3 (`X06 GT_THE_DEN` & `X04 <= 240p`):** ![X06 & X04](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290830-831_composed_horizontal_1798533049413.png)
+  - **Bổ sung Vòng 2 (`X05_OVERLAP_100` cùng khoa & `AutoSplitMergedBedLines` 1-click):** ![X05 & AutoSplit](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290803-828_composed_horizontal_1798531364286.png)
+  - **Đối chiếu Trước/Sau:** ![Đối chiếu E2E XML130](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290710-821_debug-image-admin-xml130-giuongbenh-doi-chieu-truoc-sau-273.png)
+  - **Danh sách 7 nhóm hồ sơ:** ![Danh sách 7 nhóm](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290710-816_debug-image-admin-xfrmbkxuatxml4750-danh-sach-7-nhom-273.png)
+  - **Cổng Pre-XML130 Chặn lỗi:** ![Cổng Pre-XML130](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290710-818_debug-image-admin-xfrmprexml130giuongaudit-chan-xuat-273.png)
+  - **XML03 Ghép 2 PASS:** ![XML03 Ghép 2 PASS](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290710-820_debug-image-admin-xfrmbkxuatxml4750-xml03-ghep2-pass-273.png)
+  - 🎬 **Video E2E MCP (0% PII):** [Xem/Tải video (2.51 MB)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-273/202612290710-819_video_agent-frmmain-v7j9_1798528112779.mp4)
+
 ## [v.3.26.1229.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612290-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612290-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612290-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#298 · PR #878)
