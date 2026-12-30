@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1230.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HospitalAdmin | `TOLAPTRINH#306` · `GIUONG-BENH-V2.7`] Phát hành `HospitalAdmin.exe` đồng bộ các DLL nền `OTH.Entity` (`1.26.1230.2`), `OTH.Adapter` (`1.26.1230.1`), `OTH.XForms` (`1.26.1230.3`) cho đợt sửa lỗi `GIUONG-BENH-V2.7` (**0 đổi mã nguồn C# của `HospitalAdmin`**, bảo toàn nguyên vẹn `v.3.26.1230.2` `YEUCAU#1138`).
+- 🐛: Đóng gói đồng bộ luồng quản trị danh mục giường bệnh / import CSV (`P1-14`), xuất XML 130/4750 & đối soát Pre-XML130 (`P0-01`, `P0-02`, `P0-08`..`P0-11`, `P1-05`, `P1-25`, `P1-27`, `P1-31`) lên `HospitalAdmin.exe`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/306
+- 📗: Zero-DDL 100% ở tầng EXE; script `Cap-nhat-cau-truc-CSDL-Admin-tolaptrinh-271-dmgiuongbenh-3556.sql` tương thích PG `9.4+` (`idempotent_clean`).
+- 📕: Tài liệu hướng dẫn & nghiệm thu E2E: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/NOITRU/Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md
+- ![E2E Grid 4 Modules](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-306/202612300826-930_debug-image-giuongbenhv27-tolaptrinh306-e2e-after.png)
+
 ## [v.3.26.1230.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-NasDHSolutions.json)</sup></sup></sub>
 
 ### HospitalAdmin.v.3.26.1230.2 — Thống nhất View URL & QR PACS đa hãng, sửa log #73869 & tồn đọng #67482 (YEUCAU#1138 · PR #898)
