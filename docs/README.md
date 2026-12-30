@@ -6,6 +6,52 @@
 
 #
 
+## [v.3.26.1230.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612302-NasDHSolutions.json)</sup></sup></sub>
+
+### HospitalAdmin.v.3.26.1230.2 — Thống nhất View URL & QR PACS đa hãng, sửa log #73869 & tồn đọng #67482 (YEUCAU#1138 · PR #898)
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Ghi chú bản patch:** Bổ sung đầy đủ nhật ký phát hành trong git commit message & kích hoạt bot `@dhgitea` tự đăng link tải (`0` đổi mã nguồn C#, `0` rebuild 5 DLL tầng dưới đã xanh trên `dhlibraries`).
+- **Mục đích:** Xử lý dứt điểm lỗi ghi log `pacs_message_log` (`#73869`), tồn đọng `GET_RESULT` / retry Việt Tiến (`#67482`), gỡ popup giả `UNSUPPORTED_BY_PARTNER`, và thống nhất 1 luồng View URL & mã QR (`Parameters.qrcode`) cho mọi hãng PACS (`VIETTIEN_REST`, `SAVINA_MODERN`, `ECO_HL7`, `VIETRAD`).
+- **Phạm vi ảnh hưởng:** `HospitalAdmin` (`XFrmOptionPACS` Tab 2/3) và `Diagnose` (`FrmDanhSach`, `FrmPACSView`, in phiếu kết quả `DH.ReportCLS`, 5 form CĐHA). Giữ nguyên 100% nhánh Legacy & 5 BV QR cũ.
+- **Mặc định an toàn:** **`Zero-DDL 100%`** (PostgreSQL `9.4+`, JSON `current.coderun['EOptionPACS']`); `VIETTIEN_REST` hết popup giả ngay khi cập nhật; **tự mở link film & in QR mặc định tắt opt-in** cho tới khi KTV tick trên Tab 3 `3. Mapping Nhóm Máy (dmloaicls)`; `LogDetailedPayload` mặc định bật `true` và che 100% secret/`X-Api-Key` (`false` chỉ ghi tóm tắt 0% PII).
+- **Thiết kế mẫu in QR:** Dùng lại nút **`Chèn mã QR → QR PACS / Kết quả (Parameters.qrcode)`** đã có sẵn trên 5/5 Report Designer (không cần sửa `OTH`/`XtraRPT`).
+- **Tài liệu đặc tả DH-02:** [Mo-ta-yeucau-1138-viettien-modern-pacs.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PACS/Mo-ta-yeucau-1138-viettien-modern-pacs.md)
+- **Bảng phiên bản tương thích (DAG 7 repo code):**
+
+| Tầng | Module | Tập tin | Phiên bản trước | Phiên bản mới |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | `OTH.Entity` | `OTH.Entity.dll` | `1.26.1230.0` | `1.26.1230.1` |
+| 1 | `DH.PublicCLS` | `DH.PublicCLS.dll` | `3.26.1228.0` | `3.26.1230.1` |
+| 2 | `OTH.XForms.v.1.0` | `OTH.XForms.v.1.0.dll` | `1.26.1230.0` | `1.26.1230.1` |
+| 2 | `DH.ReportCLS` | `DH.ReportCLS.dll` | `3.26.1229.0` | `3.26.1230.0` |
+| 2 | `Utilities.Executable` | `Utilities.Executable.dll` | `1.26.1229.1` | `1.26.1230.0` |
+| 3 | `HospitalAdmin` | `HospitalAdmin.exe` | `3.26.1230.1` | `3.26.1230.2` |
+| 3 | `Diagnose` | `Diagnose.exe` | `3.26.1230.0` | `3.26.1230.1` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [HospitalAdmin | `PR #898` · patch phát hành] Phát hành `HospitalAdmin.exe v.3.26.1230.2` — bản patch bổ sung đầy đủ nhật ký phát hành trong git commit message & xoay `docs/README.md` để kích hoạt `@dhgitea` tự đăng link tải + ảnh E2E lên `YEUCAU#1138` (**0 đổi mã nguồn C#**, 0 rebuild 5 DLL tầng dưới đã xanh trên `dhlibraries`, bảo toàn thay đổi `v.3.26.1230.0` `TOLAPTRINH#295`).
+- 🐛: Khắc phục thiếu thân nhật ký & dòng bare URL issue trong commit message bản `v.3.26.1230.1` (`efeec4b84c`) khiến `@dhgitea` không đăng thông báo phát hành; đóng gói đồng bộ cấu hình Unified View URL, `LogDetailedPayload`, cảnh báo vàng IP LAN / cảnh báo đỏ bảo mật và cột `In mã QR PACS` trên `XFrmOptionPACS`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1138
+- 📗: Zero-DDL 100% (tương thích PostgreSQL `9.4+`). `EXPLAIN (ANALYZE, BUFFERS)` trên `tuan_pkba2_102026:5433`: `Index Scan using idx_pacs_log_order on pacs_message_log`, `Execution Time: 0.113 ms`, `Buffers: shared hit=2`, `0 Seq Scan`. 0 query/HTTP khi `maloai` tắt trên Tab 3.
+- 📕: Unit test `59/59 PASS`, MSBuild Release 0 lỗi (7/7 project), review độc lập chỉ-đọc đã xử lý dứt điểm `P0 #1`, `P1 #2` và các mục `P2`, DevExpress v17.1 QR proof (`VIETTIEN` cache `10->11->11`, `SA` tắt `11->11`, `Legacy` `11->11`, timeout fail-open `3513 ms`). Đầy đủ **9/9 ảnh E2E S3 (`HTTP 200`, `0% PII`, `0` video)**:
+
+  1. ![So sánh Trước / Sau](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1430_debug-image-diagnose-yc1138-compare-before-after.png)
+  2. ![Trước sửa — UNSUPPORTED_BY_PARTNER](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1420_debug-image-diagnose-yc1138-case1-before-unsupported.png)
+  3. ![Tab 3 XFrmOptionPACS — Tự mở link film + In mã QR PACS](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1422_debug-image-admin-xfrmoptionpacs-yc1138-tab3-qr-col.png)
+  4. ![Tab 2 Việt Tiến — Mẫu link xem film + nút chèn nhanh](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1423_debug-image-admin-xfrmoptionpacs-yc1138-tab2-viettien.png)
+  5. ![Tab 3 — Cảnh báo vàng IP nội bộ LAN](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1424_debug-image-admin-xfrmoptionpacs-yc1138-tab3-lan-warn.png)
+  6. ![Sau sửa — CH131 GET_RESULT OK, RAM cache 0 HTTP lần 2](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1427_debug-image-diagnose-yc1138-case2-after-viewer.png)
+  7. ![Sau sửa — CREATE CH103 đủ JSON id=50 (0 lộ API key)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1428_debug-image-diagnose-yc1138-case2-create-log.png)
+  8. ![Sau sửa — HTTP 400 error body id=51](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-1429_debug-image-diagnose-yc1138-case3-http400-body.png)
+  9. ![2x2 DevExpress v17.1 XRBarCode QR đa hãng](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612300351-debug-image-report-yc1138-qr-multiprovider.png)
+
+---
+
 ## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#295] Phát hành B4 `HospitalAdmin.exe` đồng bộ ký số EMR 3 tầng (`XtraRPT v.3.26.1230.1`, `DH.ChuKySo v.24.26.1230.0`, `OTH.XForms v.1.26.1230.1`)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
