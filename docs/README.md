@@ -6,6 +6,66 @@
 
 #
 
+## [v.3.26.1230.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612305-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612305-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612305-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **Cấu hình PACS Việt Tiến:** `HospitalAdmin.exe` → **Cấu hình tích hợp hệ thống PACS** (`XFrmOptionPACS`) → Tab **2. Cấu hình Chi tiết Đối tác** → **Việt Tiến**.
+  - **Chẩn đoán hình ảnh:** `Diagnose.exe` → **Danh sách bệnh nhân** (`FrmDanhSach`) → nút **Kết quả** (`btnKetQua`), **Xem ảnh PACS**, và thao tác tay **Lấy kết quả / Hủy Việt Tiến**.
+- **Mục đích nghiệp vụ (YEUCAU#1138 · bình luận #74779 · PA 1):**
+  1. **Ưu tiên `pacsUrl` động từ API `GET_RESULT` cho PACS Việt Tiến (chế độ `Auto`):** Khắc phục lỗi mở nhầm HTTP 404 khi bệnh viện còn điền `Mẫu link xem film` chứa `{orderNumber}` (ví dụ `https://.../view/{orderNumber}`). Ở chế độ `Auto`, hệ thống luôn ưu tiên `pacsUrl` động do API/log Việt Tiến trả về (ví dụ `UAT1-273026.jpg`) và chỉ dùng mẫu dự phòng khi API không có `pacsUrl`. Chế độ `PatternOnly` và `QrUrlPattern` riêng vẫn tôn trọng mẫu; `ApiOnly` tuyệt đối không fallback sang mẫu.
+  2. **Chống kẹt `pacsUrl` cũ khi ca còn `IN_PROGRESS`:** Bản ghi log chưa `COMPLETED`/`FINAL` quá 60 giây sẽ tự gọi lại `GET_RESULT` (fail-open về URL hợp lệ cũ trong 15 giây nếu mất mạng/timeout); thao tác tay **Lấy kết quả** / **Hủy Việt Tiến** xóa cache RAM ngay lập tức (`InvalidateOrder`).
+  3. **Cảnh báo & nút 1-click trên Tab 2 Việt Tiến:** Hiển thị nhãn xanh khuyến nghị để trống `Mẫu link xem film`, hiện **cảnh báo màu cam** khi có nhập mẫu, kèm nút **`[Xóa mẫu — Dùng pacsUrl API]`** (1 click xóa sạch mẫu & cập nhật xem trước).
+  4. **Tăng tốc nút `Kết quả` gấp ~45,8× khi ca chưa có ảnh cục bộ:** Bổ sung kiểm tra `Count > 0 && !IsNullOrWhiteSpace(folderImageServer)` trước `Directory.Exists(folderImageServer)` tại 4 hàm in trong `ClsHinhAnh.cs` (`printXquang_DN_LHN`, `printHinhAnhSieuAm`, `printSieuAmTim`, `printSieuAmTim2`), giúp `CH131` (0 ảnh `pshinhanh`, `folderimage` UNC không phản hồi) mở trang in từ **25.447 ms** xuống **556 ms** (warm) / **3.978 ms** (cold kèm `GET_RESULT`).
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** (PostgreSQL `9.4+`, 4 truy vấn chính đều `Index Scan < 0,5 ms`, `0 Seq Scan`).
+- **Khuyến nghị vận hành:** Với các bệnh viện dùng PACS Việt Tiến, Tổ Triển Khai có thể vào **Tab 2 → Việt Tiến** bấm **`[Xóa mẫu — Dùng pacsUrl API]`** rồi bấm **Lưu** để cấu hình sạch hoàn toàn.
+- **Tương thích ngược:** Giữ nguyên 100% hành vi `Pattern > API` (`0` HTTP thừa) cho `SAVINA_MODERN`, `ECO_HL7`, `VIETRAD_JSON/FHIR` và `EngineMode = Legacy`.
+- **Bảng phiên bản tương thích (DAG 6 repo):**
+
+| Tầng | Module | Phiên bản |
+| :---: | :--- | :--- |
+| DLL (Tầng 1) | `DH.PublicCLS.dll` | `3.26.1230.2` |
+| DLL (Tầng 2) | `OTH.XForms.v.1.0.dll` | `1.26.1230.5` |
+| DLL (Tầng 2) | `DH.ReportCLS.dll` | `3.26.1230.2` |
+| DLL (Tầng 2) | `Utilities.Executable.dll` | `1.26.1230.1` |
+| EXE (Tầng 3) | `HospitalAdmin.exe` | `3.26.1230.5` |
+| EXE (Tầng 3) | `Diagnose.exe` | `3.26.1230.5` |
+
+- **Tài liệu kỹ thuật DH-02:** https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PACS/Mo-ta-yeucau-1138-viettien-modern-pacs.md
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: `DH.PublicCLS/Pacs/Services/PacsViewerUrlResolver.cs` — bổ sung `IsVietTienApiFirst`, `IsFinalStudyStatus`, `InvalidateOrder(provider, orderNumber)`, TTL cache tách riêng theo từng slot (`600s` final, `60s` non-final `IN_PROGRESS`, `15s` cooldown fallback/chặn URL nguy hiểm `_unsafeCooldown`), kiểm tra độ tươi bản ghi `pacs_message_log` bằng `EXTRACT(EPOCH FROM (now()::timestamp - created_at))` (bám index `idx_pacs_log_order`).
+- 🐛: `DH.PublicCLS/Pacs/Services/PacsViewerUrlResolver.cs` — đảm bảo `VIETTIEN_REST` ở chế độ `Auto` ưu tiên `pacsUrl` từ API/log trước `VietTien.ViewerUrlPattern`, chặn tuyệt đối fallback sang mẫu ở chế độ `ApiOnly` và trong cửa sổ cooldown 15s sau khi API trả URL nguy hiểm (`javascript:`, `file:///`, `user:pass@`).
+- ✨: `OTH.XForms.v.1.0/HosAdmin/Inputs/XFrmOptionPACS.cs` — cập nhật Tab 2 **Việt Tiến** với nhãn gợi ý để trống, cảnh báo màu cam khi nhập mẫu chứa `{orderNumber}`/`{studyInstanceUid}`, nút **`[Xóa mẫu — Dùng pacsUrl API]`** (1 click xóa mẫu, bật/tắt theo chế độ Sửa), bảo toàn `ReadVietTien` giữ `ViewerUrlPattern`.
+- 🐛: `DH.ReportCLS/KetQua/HA/ClsHinhAnh.cs` — thêm điều kiện `dtPsHinhAnh.Rows.Count > 0 && !string.IsNullOrWhiteSpace(folderImageServer)` (hoặc `arr.GetLength(0) > 0`) trước `Path.GetFullPath` & `Directory.Exists(folderImageServer)` tại 4 hàm `printHinhAnhSieuAm`, `printSieuAmTim`, `printSieuAmTim2`, `printXquang_DN_LHN`.
+- 🐛: `Utilities.Executable/Forms/Diagnose/FrmDanhSach.cs` — kiểm tra `RowState`/`Table` an toàn trước khi đọc `idpacs`, gọi `PacsViewerUrlResolver.InvalidateOrder` sau thao tác tay `GET_RESULT` / `CANCEL` thành công, bọc `Cursors.WaitCursor` trong `try/finally` tại `case "btnKetQua":`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1138
+- 📗: Zero-DDL 100% (PostgreSQL `9.4+`) · `EXPLAIN (ANALYZE, BUFFERS)`: `idx_pacs_log_order` `0.048 ms`, `chidinhcls_idx_report` `0.048 ms`, `idx_pskhamha_mabn_makb_macls` `0.036 ms`, `pshinhanh_idx` `0.425 ms` (`0 Seq Scan`) · `0%` sửa `OTH`/`XtraRPT`/`OTH.Entity`.
+- 📕: Unit tests `Yc1138Pa1Tests.exe`: **33/33 PASS** · MSBuild Release 6/6 repo: **0 lỗi** · E2E WinForms MCP loopback (`0% PII`, `0` secret, 5/5 ảnh S3 `HTTP 200`):
+
+![So sánh Trước / Sau btnKetQua & VietTien ApiFirst (#74779)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612301948-1534_debug-image-diagnose-yc1138-74779-compare-before-after.png)
+
+![Cấu hình PACS Việt Tiến Tab 2 (1366x768 & 1024x768)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612301948-1535_debug-image-admin-xfrmoptionpacs-yc1138-74779-compare-tab2.png)
+
+![Kiểm chứng sau sửa PA 1 — btnKetQua 556ms (CH131, 0 ảnh, UNC chết)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612301948-1530_debug-image-diagnose-yc1138-74779-case2-after-clean.png)
+
+![Tab 2 Việt Tiến 1366x768 — Cảnh báo cam khi nhập {orderNumber}](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612301948-1532_debug-image-admin-xfrmoptionpacs-yc1138-74779-viettien-warning-1366.png)
+
+![Tab 2 Việt Tiến 1024x768 — Sau khi bấm Xóa mẫu dùng pacsUrl API](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612301948-1533_debug-image-admin-xfrmoptionpacs-yc1138-74779-viettien-cleared-1024.png)
+
+---
+
+## HospitalAdmin.v.3.26.1230.4 - 30/12/2026
+
+- ✨: Phát hành HospitalAdmin.exe v.3.26.1230.4 — BANT YHCT trọn bộ 4 phần (Zero-DDL 100%, PG 9.4+), đồng bộ chuỗi 6 DLL mới.
+- 🐛: Khử lặp A00.0, bảo toàn bnnoitru.mayhct/tenyhct, nạp đúng txtGhiChu, Tờ 1 pMaYHCTPhuVv/Rv (kéo-thả DataBindings) + CanGrow, Tờ 3 kethophd/phapdt + hết literal {?pNgayGioIn}, Giấy ra viện giữ nguyên ppdieutri cũ + 10 additive params, nhận diện mahsba='26' kế thừa trên 77154.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/311
+- ☑: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/909
+
 ## [v.3.26.1230.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalAdminexe%2F32612303-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HospitalAdmin | `TOLAPTRINH#306` · `GIUONG-BENH-V2.7`] Phát hành `HospitalAdmin.exe` đồng bộ các DLL nền `OTH.Entity` (`1.26.1230.2`), `OTH.Adapter` (`1.26.1230.1`), `OTH.XForms` (`1.26.1230.3`) cho đợt sửa lỗi `GIUONG-BENH-V2.7` (**0 đổi mã nguồn C# của `HospitalAdmin`**, bảo toàn nguyên vẹn `v.3.26.1230.2` `YEUCAU#1138`).
 - 🐛: Đóng gói đồng bộ luồng quản trị danh mục giường bệnh / import CSV (`P1-14`), xuất XML 130/4750 & đối soát Pre-XML130 (`P0-01`, `P0-02`, `P0-08`..`P0-11`, `P1-05`, `P1-25`, `P1-27`, `P1-31`) lên `HospitalAdmin.exe`.
